@@ -13,6 +13,10 @@ input:focus{outline:2px solid var(--bl);border-color:var(--bl)}
 textarea{width:100%;padding:11px;font-size:16px;border:1px solid var(--bd);border-radius:8px;font-family:inherit;resize:vertical}
 textarea:focus{outline:2px solid var(--bl);border-color:var(--bl)}
 input,select{width:100%;padding:11px;font-size:16px;border:1px solid var(--bd);border-radius:8px}
+.modes{display:flex;gap:8px;margin-bottom:12px}
+.mode{flex:1;padding:12px 6px;border:2px solid var(--az);background:#fff;color:var(--az);border-radius:10px;font-weight:700;font-size:15px;cursor:pointer;line-height:1.25}
+.mode small{display:block;font-weight:500;font-size:11px;opacity:.85}
+.mode.on{background:var(--az);color:#fff}
 .tabs{display:flex;gap:6px;margin-bottom:10px}
 .tab{flex:1;padding:11px 4px;border:1px solid var(--bd);background:#fff;border-radius:8px;font-weight:600;font-size:14px;cursor:pointer}
 .tab.on{background:var(--rj);color:#fff;border-color:var(--rj)}
@@ -30,6 +34,7 @@ input,select{width:100%;padding:11px;font-size:16px;border:1px solid var(--bd);b
 </style></head><body>
 <header><img src="logo.png" alt="Rayovac"><h1>Reporte promotora</h1></header>
 <main>
+<div class="modes" id="modes"></div>
 <div class="card">
   <label for="prom">Nombre de la promotora</label>
   <input id="prom" placeholder="Tu nombre" autocomplete="name">
@@ -37,58 +42,73 @@ input,select{width:100%;padding:11px;font-size:16px;border:1px solid var(--bd);b
   <input id="pdv" list="lista" placeholder="Ej: Retail Limpio" autocomplete="off">
   <datalist id="lista"></datalist>
   <div class="sub" id="pdvinfo"></div>
-  <label for="fec">Fecha del relevamiento</label>
+  <label for="fec" id="feclbl">Fecha</label>
   <input id="fec" type="date">
+  <div class="sub" id="fecinfo"></div>
 </div>
 <div class="tabs" id="tabs"></div>
 <div class="card" id="panel"></div>
 <div class="card"><label for="com">Comentarios (actividades de la competencia, precios, exhibiciones, otros)</label>
 <textarea id="com" rows="5" placeholder="Ej: Duracell tiene promo 2x1 en góndola, Energizer con exhibidor en caja..."></textarea></div>
-<button class="send" id="send">Enviar relevamiento</button>
+<button class="send" id="send">Enviar</button>
 <div class="msg" id="msg"></div>
 </main>
 <script src="data.js"></script><script src="config.js"></script>
 <script>
 const $=s=>document.querySelector(s);
-const estado={}; // codigo -> {hay:true/false, cant:""}
-let tab="pilas";
+const MODOS={
+ ventas:{titulo:"Ventas",sub:"Se carga todos los días",fecha:"Fecha de la venta",info:"Cargá las unidades vendidas en el día.",envio:"Enviar ventas del día",wa:"Ventas del día"},
+ existencia:{titulo:"Existencia",sub:"Se carga una vez por semana",fecha:"Fecha del relevamiento",info:"Relevamiento semanal: una vez por semana por punto de venta.",envio:"Enviar existencia semanal",wa:"Existencia semanal"}};
+const est={ventas:{},existencia:{}};
+let modo="ventas",tab="pilas";
+const hoy=()=>new Date().toLocaleDateString("en-CA",{timeZone:"America/Asuncion"});
 PDVS.forEach(p=>{const o=document.createElement("option");o.value=p[1];$("#lista").appendChild(o)});
 function pdvSel(){const v=$("#pdv").value.trim().toLowerCase();return PDVS.find(p=>p[1].toLowerCase()===v)}
 $("#pdv").addEventListener("input",()=>{const p=pdvSel();$("#pdvinfo").textContent=p?`Código ${p[0]} · ${p[2]}`:""});
+function modes(){const el=$("#modes");el.innerHTML="";for(const k in MODOS){const b=document.createElement("button");
+ b.className="mode"+(k===modo?" on":"");b.innerHTML=`${MODOS[k].titulo}<small>${MODOS[k].sub}</small>`;
+ b.onclick=()=>{modo=k;modes();cab();panel()};el.appendChild(b)}}
+function cab(){$("#feclbl").textContent=MODOS[modo].fecha;$("#fecinfo").textContent=MODOS[modo].info;$("#send").textContent=MODOS[modo].envio}
 function tabs(){$("#tabs").innerHTML="";for(const k in PRODUCTOS){const b=document.createElement("button");
  b.className="tab"+(k===tab?" on":"");b.textContent=PRODUCTOS[k].titulo;b.onclick=()=>{tab=k;tabs();panel()};$("#tabs").appendChild(b)}}
-function panel(){const el=$("#panel");el.innerHTML="";
- PRODUCTOS[tab].items.forEach(([c,n])=>{const e=estado[c]||(estado[c]={hay:null,cant:""});
+function panel(){const el=$("#panel");el.innerHTML="";const E=est[modo];
+ PRODUCTOS[tab].items.forEach(([c,n])=>{const e=E[c]||(E[c]={hay:null,cant:""});
   const r=document.createElement("div");r.className="row";
-  r.innerHTML=`<div class="nm">${n}</div><div class="opt"><button class="si ${e.hay===true?"on":""}">Hay</button><button class="no ${e.hay===false?"on":""}">No hay</button></div><input class="qty" type="number" min="0" inputmode="numeric" placeholder="Cant." value="${e.cant}" ${e.hay===true?"":"disabled"}>`;
-  const [si,no]=r.querySelectorAll("button"),q=r.querySelector(".qty");
-  si.onclick=()=>{e.hay=true;panel()};no.onclick=()=>{e.hay=false;e.cant="0";panel()};
-  q.oninput=()=>e.cant=q.value;el.appendChild(r)})}
+  if(modo==="ventas"){
+   r.innerHTML=`<div class="nm">${n}</div><input class="qty" type="number" min="0" inputmode="numeric" placeholder="Unid." value="${e.cant}">`;
+   r.querySelector(".qty").oninput=ev=>e.cant=ev.target.value}
+  else{
+   r.innerHTML=`<div class="nm">${n}</div><div class="opt"><button class="si ${e.hay===true?"on":""}">Hay</button><button class="no ${e.hay===false?"on":""}">No hay</button></div><input class="qty" type="number" min="0" inputmode="numeric" placeholder="Cant." value="${e.cant}" ${e.hay===true?"":"disabled"}>`;
+   const [si,no]=r.querySelectorAll("button"),q=r.querySelector(".qty");
+   si.onclick=()=>{e.hay=true;panel()};no.onclick=()=>{e.hay=false;e.cant="0";panel()};
+   q.oninput=()=>e.cant=q.value}
+  el.appendChild(r)})}
 function msg(t,c){const m=$("#msg");m.textContent=t;m.className="msg "+c;m.style.display="block"}
-function csv(rows){const h=Object.keys(rows[0]);return [h.join(",")].concat(rows.map(r=>h.map(k=>`"${String(r[k]).replace(/"/g,'""')}"`).join(","))).join("\n")}
 $("#send").onclick=async()=>{
  const prom=$("#prom").value.trim(),p=pdvSel();
  if(!prom)return msg("Poné el nombre de la promotora.","er");
  if(!p)return msg("Elegí un punto de venta de la lista.","er");
- const com=$("#com").value.trim();
- const fv=$("#fec").value;if(!fv)return msg("Poné la fecha del relevamiento.","er");
- const fecha=fv.split("-").reverse().join("/");
+ const fv=$("#fec").value;if(!fv)return msg("Poné la fecha.","er");
+ const com=$("#com").value.trim(),fecha=fv.split("-").reverse().join("/"),E=est[modo];
  const rows=[];let falta=0;
- for(const k in PRODUCTOS)PRODUCTOS[k].items.forEach(([c,n])=>{const e=estado[c]||{hay:null,cant:""};
-  if(e.hay===null)falta++;
-  rows.push({fecha,promotora:prom,cod_pdv:p[0],pdv:p[1],zona:p[2],categoria:PRODUCTOS[k].titulo,cod_producto:c,producto:n,existencia:e.hay===null?"":(e.hay?"HAY":"NO HAY"),cantidad:e.hay?(e.cant||""):(e.hay===false?0:""),comentarios:com})});
- if(falta&&!confirm(`Te faltan ${falta} productos sin marcar. ¿Enviar igual?`))return;
+ for(const k in PRODUCTOS)PRODUCTOS[k].items.forEach(([c,n])=>{const e=E[c]||{hay:null,cant:""};
+  const base={tipo:modo==="ventas"?"VENTA":"EXISTENCIA",fecha,promotora:prom,cod_pdv:p[0],pdv:p[1],zona:p[2],categoria:PRODUCTOS[k].titulo,cod_producto:c,producto:n,comentarios:com};
+  if(modo==="ventas"){if(e.cant==="")falta++;rows.push({...base,unidades_vendidas:e.cant,existencia:"",cantidad:""})}
+  else{if(e.hay===null)falta++;rows.push({...base,unidades_vendidas:"",existencia:e.hay===null?"":(e.hay?"HAY":"NO HAY"),cantidad:e.hay?(e.cant||""):(e.hay===false?0:"")})}});
+ if(falta&&!confirm(`Te faltan ${falta} productos sin completar. ¿Enviar igual?`))return;
+ const reset=()=>{est[modo]={};$("#com").value="";$("#fec").value=hoy();panel()};
  if(!CONFIG.ENDPOINT){
-  const L=[`*Reporte promotora - Rayovac*`,`Promotora: ${prom}`,`PDV: ${p[1]} (${p[0]})`,`Fecha: ${fecha}`];let cat="";
-  rows.forEach(r=>{if(r.categoria!==cat){cat=r.categoria;L.push("",`*${cat}*`)}L.push(`${r.producto}: ${r.existencia||"sin dato"}${r.existencia==="HAY"&&r.cantidad!==""?" ("+r.cantidad+")":""}`)});
+  const L=[`*${MODOS[modo].wa} - Rayovac*`,`Promotora: ${prom}`,`PDV: ${p[1]} (${p[0]})`,`Fecha: ${fecha}`];let cat="";
+  rows.forEach(r=>{if(r.categoria!==cat){cat=r.categoria;L.push("",`*${cat}*`)}
+   L.push(modo==="ventas"?`${r.producto}: ${r.unidades_vendidas===""?"sin dato":r.unidades_vendidas}`:`${r.producto}: ${r.existencia||"sin dato"}${r.existencia==="HAY"&&r.cantidad!==""?" ("+r.cantidad+")":""}`)});
   if(com)L.push("",`*Comentarios*`,com);
   window.open("https://wa.me/"+(CONFIG.WHATSAPP||"")+"?text="+encodeURIComponent(L.join("\n")),"_blank");
   return msg("Se abrió WhatsApp con el reporte. Tocá enviar.","ok")}
  $("#send").disabled=true;
  try{await fetch(CONFIG.ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(rows)});
-  msg("¡Enviado! Gracias.","ok");for(const k in estado)delete estado[k];$("#com").value="";$("#fec").value=new Date().toLocaleDateString("en-CA",{timeZone:"America/Asuncion"});panel()}
+  msg("¡Enviado! Gracias.","ok");reset()}
  catch(e){msg("No se pudo enviar. Revisá la conexión e intentá de nuevo.","er")}
  $("#send").disabled=false};
-$("#fec").value=new Date().toLocaleDateString("en-CA",{timeZone:"America/Asuncion"});
-tabs();panel();
+$("#fec").value=hoy();
+modes();cab();tabs();panel();
 </script></body></html>
