@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Existencia Rayovac en PDV</title>
+<title>Reporte promotora</title>
 <style>
 :root{--az:#0a2a6a;--rj:#e4002b;--bl:#0070b8;--gr:#f1f4f9;--bd:#d5dae3}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:var(--gr);color:#1b2330}
@@ -10,6 +10,8 @@ main{max-width:720px;margin:auto;padding:12px}
 .card{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:12px;margin-bottom:12px}
 label{display:block;font-size:13px;font-weight:600;margin:8px 0 4px}
 input:focus{outline:2px solid var(--bl);border-color:var(--bl)}
+textarea{width:100%;padding:11px;font-size:16px;border:1px solid var(--bd);border-radius:8px;font-family:inherit;resize:vertical}
+textarea:focus{outline:2px solid var(--bl);border-color:var(--bl)}
 input,select{width:100%;padding:11px;font-size:16px;border:1px solid var(--bd);border-radius:8px}
 .tabs{display:flex;gap:6px;margin-bottom:10px}
 .tab{flex:1;padding:11px 4px;border:1px solid var(--bd);background:#fff;border-radius:8px;font-weight:600;font-size:14px;cursor:pointer}
@@ -26,7 +28,7 @@ input,select{width:100%;padding:11px;font-size:16px;border:1px solid var(--bd);b
 .ok{background:#e3f6e9;color:#146c33}.er{background:#fde6e8;color:#9b1020}
 .sub{font-size:12px;color:#5b6577}
 </style></head><body>
-<header><img src="logo.svg" alt="Rayovac"><h1>Existencia en punto de venta</h1></header>
+<header><img src="logo.svg" alt="Rayovac"><h1>Reporte promotora</h1></header>
 <main>
 <div class="card">
   <label for="prom">Nombre de la promotora</label>
@@ -38,6 +40,8 @@ input,select{width:100%;padding:11px;font-size:16px;border:1px solid var(--bd);b
 </div>
 <div class="tabs" id="tabs"></div>
 <div class="card" id="panel"></div>
+<div class="card"><label for="com">Comentarios (actividades de la competencia, precios, exhibiciones, otros)</label>
+<textarea id="com" rows="5" placeholder="Ej: Duracell tiene promo 2x1 en góndola, Energizer con exhibidor en caja..."></textarea></div>
 <button class="send" id="send">Enviar relevamiento</button>
 <div class="msg" id="msg"></div>
 </main>
@@ -64,20 +68,22 @@ $("#send").onclick=async()=>{
  const prom=$("#prom").value.trim(),p=pdvSel();
  if(!prom)return msg("Poné el nombre de la promotora.","er");
  if(!p)return msg("Elegí un punto de venta de la lista.","er");
+ const com=$("#com").value.trim();
  const fecha=new Date().toLocaleString("es-PY",{timeZone:"America/Asuncion"});
  const rows=[];let falta=0;
  for(const k in PRODUCTOS)PRODUCTOS[k].items.forEach(([c,n])=>{const e=estado[c]||{hay:null,cant:""};
   if(e.hay===null)falta++;
-  rows.push({fecha,promotora:prom,cod_pdv:p[0],pdv:p[1],zona:p[2],categoria:PRODUCTOS[k].titulo,cod_producto:c,producto:n,existencia:e.hay===null?"":(e.hay?"HAY":"NO HAY"),cantidad:e.hay?(e.cant||""):(e.hay===false?0:"")})});
+  rows.push({fecha,promotora:prom,cod_pdv:p[0],pdv:p[1],zona:p[2],categoria:PRODUCTOS[k].titulo,cod_producto:c,producto:n,existencia:e.hay===null?"":(e.hay?"HAY":"NO HAY"),cantidad:e.hay?(e.cant||""):(e.hay===false?0:""),comentarios:com})});
  if(falta&&!confirm(`Te faltan ${falta} productos sin marcar. ¿Enviar igual?`))return;
  if(!CONFIG.ENDPOINT){
-  const L=[`*Existencia Rayovac*`,`Promotora: ${prom}`,`PDV: ${p[1]} (${p[0]})`,`Fecha: ${fecha}`];let cat="";
+  const L=[`*Reporte promotora - Rayovac*`,`Promotora: ${prom}`,`PDV: ${p[1]} (${p[0]})`,`Fecha: ${fecha}`];let cat="";
   rows.forEach(r=>{if(r.categoria!==cat){cat=r.categoria;L.push("",`*${cat}*`)}L.push(`${r.producto}: ${r.existencia||"sin dato"}${r.existencia==="HAY"&&r.cantidad!==""?" ("+r.cantidad+")":""}`)});
+  if(com)L.push("",`*Comentarios*`,com);
   window.open("https://wa.me/"+(CONFIG.WHATSAPP||"")+"?text="+encodeURIComponent(L.join("\n")),"_blank");
   return msg("Se abrió WhatsApp con el reporte. Tocá enviar.","ok")}
  $("#send").disabled=true;
  try{await fetch(CONFIG.ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(rows)});
-  msg("¡Enviado! Gracias.","ok");for(const k in estado)delete estado[k];panel()}
+  msg("¡Enviado! Gracias.","ok");for(const k in estado)delete estado[k];$("#com").value="";panel()}
  catch(e){msg("No se pudo enviar. Revisá la conexión e intentá de nuevo.","er")}
  $("#send").disabled=false};
 tabs();panel();

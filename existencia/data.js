@@ -27,7 +27,11 @@ window.PDVS = [
 window.PRODUCTOS = {
   pilas: { titulo: "Pilas Rayovac", items: [
     ["1300010","Pila Rayovac Alcalina AAA x2"],["1300011","Pila Rayovac Alcalina AAA x4"],
-    ["1300007","Pila Rayovac Alcalina AA x2"],["1300008","Pila Rayovac Alcalina AA x4"] ]},
+    ["1300007","Pila Rayovac Alcalina AA x2"],["1300008","Pila Rayovac Alcalina AA x4"],
+    ["1300012","Pila Rayovac Alcalina AAA x6"],["1300014","Pila Rayovac Alcalina AA x6"],
+    ["13000048","Pila Rayovac Alcalina AAA x8"],["13000049","Pila Rayovac Alcalina AA x8"],
+    ["13000019","Pila Rayovac Alcalina AAA x12"],["13000020","Pila Rayovac Alcalina AA x12"],
+    ["13000051","Pila Rayovac Alcalina AAA x16"],["13000050","Pila Rayovac Alcalina AA x16"] ]},
   linternas: { titulo: "Linternas Rayovac", items: [
     ["14300004","Linterna Rayovac 2AA LED"],["14300003","Linterna Rayovac 2D LED"],
     ["14301101","Linterna Metálica Rayovac 3AAA LED"],["14301102","Linterna Manos Libres Rayovac 2AAA"],
