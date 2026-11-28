@@ -37,6 +37,8 @@ input,select{width:100%;padding:11px;font-size:16px;border:1px solid var(--bd);b
   <input id="pdv" list="lista" placeholder="Ej: Retail Limpio" autocomplete="off">
   <datalist id="lista"></datalist>
   <div class="sub" id="pdvinfo"></div>
+  <label for="fec">Fecha del relevamiento</label>
+  <input id="fec" type="date">
 </div>
 <div class="tabs" id="tabs"></div>
 <div class="card" id="panel"></div>
@@ -69,7 +71,8 @@ $("#send").onclick=async()=>{
  if(!prom)return msg("Poné el nombre de la promotora.","er");
  if(!p)return msg("Elegí un punto de venta de la lista.","er");
  const com=$("#com").value.trim();
- const fecha=new Date().toLocaleString("es-PY",{timeZone:"America/Asuncion"});
+ const fv=$("#fec").value;if(!fv)return msg("Poné la fecha del relevamiento.","er");
+ const fecha=fv.split("-").reverse().join("/");
  const rows=[];let falta=0;
  for(const k in PRODUCTOS)PRODUCTOS[k].items.forEach(([c,n])=>{const e=estado[c]||{hay:null,cant:""};
   if(e.hay===null)falta++;
@@ -83,8 +86,9 @@ $("#send").onclick=async()=>{
   return msg("Se abrió WhatsApp con el reporte. Tocá enviar.","ok")}
  $("#send").disabled=true;
  try{await fetch(CONFIG.ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(rows)});
-  msg("¡Enviado! Gracias.","ok");for(const k in estado)delete estado[k];$("#com").value="";panel()}
+  msg("¡Enviado! Gracias.","ok");for(const k in estado)delete estado[k];$("#com").value="";$("#fec").value=new Date().toLocaleDateString("en-CA",{timeZone:"America/Asuncion"});panel()}
  catch(e){msg("No se pudo enviar. Revisá la conexión e intentá de nuevo.","er")}
  $("#send").disabled=false};
+$("#fec").value=new Date().toLocaleDateString("en-CA",{timeZone:"America/Asuncion"});
 tabs();panel();
 </script></body></html>
