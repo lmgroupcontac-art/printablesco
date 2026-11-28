@@ -70,8 +70,11 @@ $("#send").onclick=async()=>{
   if(e.hay===null)falta++;
   rows.push({fecha,promotora:prom,cod_pdv:p[0],pdv:p[1],zona:p[2],categoria:PRODUCTOS[k].titulo,cod_producto:c,producto:n,existencia:e.hay===null?"":(e.hay?"HAY":"NO HAY"),cantidad:e.hay?(e.cant||""):(e.hay===false?0:"")})});
  if(falta&&!confirm(`Te faltan ${falta} productos sin marcar. ¿Enviar igual?`))return;
- if(!CONFIG.ENDPOINT){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+csv(rows)],{type:"text/csv"}));
-  a.download=`existencia_${p[1].replace(/\W+/g,"_")}.csv`;a.click();return msg("Descargado como CSV (la conexión a Google Sheets aún no está configurada).","ok")}
+ if(!CONFIG.ENDPOINT){
+  const L=[`*Existencia Rayovac*`,`Promotora: ${prom}`,`PDV: ${p[1]} (${p[0]})`,`Fecha: ${fecha}`];let cat="";
+  rows.forEach(r=>{if(r.categoria!==cat){cat=r.categoria;L.push("",`*${cat}*`)}L.push(`${r.producto}: ${r.existencia||"sin dato"}${r.existencia==="HAY"&&r.cantidad!==""?" ("+r.cantidad+")":""}`)});
+  window.open("https://wa.me/"+(CONFIG.WHATSAPP||"")+"?text="+encodeURIComponent(L.join("\n")),"_blank");
+  return msg("Se abrió WhatsApp con el reporte. Tocá enviar.","ok")}
  $("#send").disabled=true;
  try{await fetch(CONFIG.ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(rows)});
   msg("¡Enviado! Gracias.","ok");for(const k in estado)delete estado[k];panel()}
