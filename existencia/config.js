@@ -1,4 +1,6 @@
-// Pegá acá la URL de tu Apps Script (ver README.md, paso 3).
-// Si queda vacía, la app muestra un botón para descargar el reporte en CSV.
-// WHATSAPP: número con código de país, sin + (ej. 595981123456). Vacío = la promotora elige el contacto.
-window.CONFIG = { ENDPOINT: "", WHATSAPP: "" };
+// ENDPOINT = URL de la aplicación web de Google Apps Script (termina en /exec).
+// WHATSAPP = número con código de país, sin +, ej: 595981123456 (se usa solo si ENDPOINT está vacío).
+window.CONFIG = {
+  ENDPOINT: "https://script.google.com/macros/s/AKfycbyzYJGSPOFvSbNRA-AW2EMvCE0gXvjN-MdZ9cVSKqtKUr56SIP1Sg8kxzJsjv83eiYS/exec",
+  WHATSAPP: ""
+};
