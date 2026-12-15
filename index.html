@@ -65,6 +65,7 @@
       #print-area { position: fixed; inset: 0; width: 100vw !important; height: 100vh !important; max-width: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
       #print-area img { width: 100%; height: 100%; object-fit: fill; }
     }
+    .slides::-webkit-scrollbar{display:none}
   </style>
 </head>
 
@@ -158,6 +159,7 @@ const PRODUCTS = [
   { id:'mesa-color', cat:'mesa', price:5.99, url:'', img:'assets/colorear-pack4.webp', name:{es:'Pack de 4 individuales para colorear', en:'Coloring placemats · set of 4'}, desc:{es:'4 individuales navideños A3 para colorear: Papá Noel, animalitos, galletas y trineo. Ideales para los más chicos.', en:'4 Christmas A3 placemats to color: Santa, forest friends, cookies and sleigh. Perfect for little ones.'} },
 ];
 
+const MOCKS={verde:['es','hh','mc'],rojo:['es','hh','mc'],blanco:['es','hh','mc'],arbolitos:['es','hh','mc'],'santa-letter':['es','en'],'santa-nice':['es','en'],'mesa-color':['all']};
 PRODUCTS.filter(p=>p.cat==='mesa').forEach(p=>{p.desc.es+=' Tamaño A3 (42 × 29,7 cm). En una impresora A4 se reduce con «ajustar a página».';p.desc.en+=' A3 size (16.5 × 11.7 in). On an A4 printer, use “fit to page” to shrink it.';});
 
 const T = {
@@ -190,11 +192,18 @@ function setCat(c){cat=c;render();}
 function setEnVar(v){enVar=v;render();}
 function goHash(){const h=location.hash.slice(1);if(!h)return;const p=PRODUCTS.find(x=>x.id===h);if(p){cat=p.cat;render();}const e=document.getElementById(h);if(e)setTimeout(()=>{e.scrollIntoView({behavior:'smooth',block:'center'});e.classList.add('ring-4','ring-gold');},100);}
 addEventListener('hashchange',goHash);
-function art(p){
+function artMain(p){
   const im=(p.img&&typeof p.img==='object')?(lang==='es'?p.img.es:(p.img[enVar]||p.img.en)):p.img;
   if(im) return `<img src="${im}" alt="${p.name[lang]}" loading="lazy" onerror="this.outerHTML='<div class=\'w-full h-full flex items-center justify-center bg-cream-dark text-pine font-serif text-2xl text-center p-4\'>${p.name[lang]}</div>'" class="w-full h-full ${p.fit?'object-contain':'object-cover'}">`;
   return `<div class="w-full h-full flex flex-col items-center justify-center bg-cream-dark text-pine text-center p-4"><div class="font-serif text-3xl mb-1">${p.name[lang]}</div><div class="text-xs tracking-widest uppercase text-gold-dark">${t('soon_prev')}</div></div>`;
 }
+function mockSrc(p){const v=(p.id==='mesa-color')?'all':(lang==='es'?'es':(p.cat==='mesa'?enVar:'en'));return (MOCKS[p.id]&&MOCKS[p.id].includes(v))?`assets/mock-${p.id}-${v}.webp`:'';}
+function art(p){
+  const mk=mockSrc(p);
+  if(!mk) return artMain(p);
+  return `<div class="relative w-full h-full"><div class="slides flex w-full h-full overflow-x-auto snap-x snap-mandatory" style="scrollbar-width:none" onscroll="dots(this)"><div class="snap-center shrink-0 w-full h-full">${artMain(p)}</div><div class="snap-center shrink-0 w-full h-full"><img src="${mk}" alt="${p.name[lang]}" loading="lazy" class="w-full h-full ${(p.cat==='santa'||p.id==='mesa-color')?'object-contain bg-cream-dark':'object-cover'}" style="object-position:center 52%"></div></div><div class="dots absolute bottom-2 left-0 right-0 flex justify-center gap-1.5 pointer-events-none"><i class="block w-2 h-2 rounded-full bg-gold"></i><i class="block w-2 h-2 rounded-full bg-white/70 border border-gold/60"></i></div></div>`;
+}
+function dots(el){const i=Math.round(el.scrollLeft/el.clientWidth);el.parentElement.querySelectorAll('.dots i').forEach((d,k)=>{d.className='block w-2 h-2 rounded-full '+(k===i?'bg-gold':'bg-white/70 border border-gold/60');});}
 function render(){
   document.documentElement.lang=lang;
   document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
