@@ -246,7 +246,7 @@ function setColor(id,c){colorSel[id]=c;render();}
 const SW={dorado:'linear-gradient(135deg,#fff 0 45%,#D6B06A 55%)',negro:'linear-gradient(135deg,#111 0 55%,#D6B06A 60%)',plata:'linear-gradient(135deg,#f1f1f1,#b9bcc2)',azul:'linear-gradient(135deg,#13294B 0 55%,#D6B06A 60%)'};
 function setSeason(v,scroll){season=v;cat='all';render();if(scroll){const e=document.getElementById('tienda');if(e)e.scrollIntoView({behavior:'smooth',block:'start'});}}
 function setEnVar(v){enVar=v;render();}
-function goHash(){const h=location.hash.slice(1);if(!h)return;if(h==='navidad'||h==='ano-nuevo'){setSeason(h==='navidad'?'xmas':'ny',true);return;}const p=PRODUCTS.find(x=>x.id===h);if(p){season=p.season;cat=p.cat;render();}const e=document.getElementById(h);if(e)setTimeout(()=>{e.scrollIntoView({behavior:'smooth',block:'center'});e.classList.add('ring-4','ring-gold');},100);}
+function goHash(){const h=location.hash.slice(1);if(!h)return;if(h==='navidad'||h==='ano-nuevo'){setSeason(h==='navidad'?'xmas':'ny',true);return;}const p=PRODUCTS.find(x=>x.id===h);if(p){season=p.season;cat=p.season==='ny'?'all':p.cat;render();}const e=document.getElementById(h);if(e)setTimeout(()=>{e.scrollIntoView({behavior:'smooth',block:'center'});e.classList.add('ring-4','ring-gold');},100);}
 addEventListener('hashchange',goHash);
 function artMain(p){
   const im=p.kind?`assets/ny-${p.kind}-${colorSel[p.id]||p.colors[0]}-${lang}.webp`:(p.img&&typeof p.img==='object')?(lang==='es'?p.img.es:(p.img[enVar]||p.img.en)):p.img;
