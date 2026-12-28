@@ -141,7 +141,7 @@
           </div>
         </div>
         <div class="relative lg:absolute lg:right-0 lg:top-0 lg:bottom-0 lg:w-[50%] h-[300px] sm:h-[420px] lg:h-auto w-full">
-          <img src="assets/hero-ny.jpg" alt="" class="hero-photo absolute inset-0 w-full h-full object-cover" style="object-position:center 60%">
+          <img id="ny-hero-img" src="assets/ny-mesa-es.webp" alt="" class="hero-photo absolute inset-0 w-full h-full object-cover" style="object-position:center 62%">
         </div>
       </div>
     </div>
@@ -203,10 +203,10 @@ const PRODUCTS = [
   { id:'arbolitos', season:'xmas', cat:'mesa', price:3.99, url:{es:'https://lamz87.hotmart.host/individual-de-mesa-navideno-feliz-navidad-arbolitos-pdf-imprimible-a3-a4-025d2c00-13e5-4627-82ac-9c5a92bd66aa',hh:'https://pay.hotmart.com/V108964207D',mc:'https://pay.hotmart.com/C108964549I'}, img:{es:'assets/arbolitos-es.webp',hh:'assets/arbolitos-hh.webp',mc:'assets/arbolitos-mc.webp'}, name:{es:'Individual · Arbolitos', en:'Placemat · Trees'}, desc:{es:'Individual de mesa crema con arbolitos verdes, listo para imprimir en A3 y A4.', en:'Cream placemat with little green trees, ready to print in A3 and A4.'} },
   { id:'mesa-color', season:'xmas', cat:'mesa', price:5.99, url:'https://pay.hotmart.com/I108967529T', img:'assets/colorear-pack4.webp', name:{es:'Pack de 4 láminas para colorear', en:'Christmas coloring pages · set of 4'}, desc:{es:'4 láminas navideñas para colorear en A3 y A4: Papá Noel, animalitos, galletas y trineo. Ideales para los más chicos.', en:'4 Christmas coloring pages in A3 and A4: Santa, forest friends, cookies and sleigh. Perfect for little ones.'} },
   // ===== Año Nuevo 2027: sin link de compra todavía (se muestran como «Próximamente»). Cuando estén en Hotmart, agregá url y price. =====
-  { id:'ny-resoluciones', season:'ny', cat:'ny-mesa', price:null, url:'', img:'', name:{es:'Individual · Mis resoluciones 2027', en:'Placemat · My 2027 resolutions'}, desc:{es:'Para escribir tus metas en la cena del 31. Trae el cuadro «Dic 2027: ¿lo logré?» para guardarlo y comprobar a fin de año. 3 estilos, en español e inglés.', en:'Write your goals at the Dec 31 dinner. Includes a “Dec 2027: did I do it?” box so you can keep it and check at the end of the year. 3 styles, in Spanish and English.'} },
+  { id:'ny-resoluciones', season:'ny', cat:'ny-mesa', price:null, url:'', img:{es:'assets/ny-mesa-es.webp',en:'assets/ny-mesa-en.webp'}, pos:'45% 72%', name:{es:'Individual · Mis resoluciones 2027', en:'Placemat · My 2027 resolutions'}, desc:{es:'Para escribir tus metas en la cena del 31. Trae el cuadro «Dic 2027: ¿lo logré?» para guardarlo y comprobar a fin de año. 3 estilos, en español e inglés.', en:'Write your goals at the Dec 31 dinner. Includes a “Dec 2027: did I do it?” box so you can keep it and check at the end of the year. 3 styles, in Spanish and English.'} },
   { id:'ny-ninos', season:'ny', cat:'ny-mesa', price:null, url:'', img:'', name:{es:'Individual · Resoluciones para niños', en:'Placemat · Resolutions for kids'}, desc:{es:'La versión para los más chicos: sus deseos y metas del 2027, para completar en familia.', en:'The kids’ version: their 2027 wishes and goals, to fill in as a family.'} },
-  { id:'ny-copas', season:'ny', cat:'ny-deco', price:null, url:'', img:'', name:{es:'Identificadores de copa', en:'Wine glass tags'}, desc:{es:'Círculos de 7 cm con agujero central que se colocan en el pie de la copa, con lugar para el nombre de cada invitado.', en:'7 cm circles with a center hole that slip onto the glass stem, with room for each guest’s name.'} },
-  { id:'ny-nombres', season:'ny', cat:'ny-deco', price:null, url:'', img:'', name:{es:'Porta nombres para la mesa', en:'Place cards'}, desc:{es:'Tarjetas dobladas de 5 × 3 cm, de doble cara, para marcar el lugar de cada invitado.', en:'Folded 5 × 3 cm double-sided cards to mark each guest’s seat.'} },
+  { id:'ny-copas', season:'ny', cat:'ny-deco', price:null, url:'', img:{es:'assets/ny-mesa-es.webp',en:'assets/ny-mesa-en.webp'}, pos:'88% 58%', name:{es:'Identificadores de copa', en:'Wine glass tags'}, desc:{es:'Círculos de 7 cm con agujero central que se colocan en el pie de la copa, con lugar para el nombre de cada invitado.', en:'7 cm circles with a center hole that slip onto the glass stem, with room for each guest’s name.'} },
+  { id:'ny-nombres', season:'ny', cat:'ny-deco', price:null, url:'', img:{es:'assets/ny-mesa-es.webp',en:'assets/ny-mesa-en.webp'}, pos:'56% 50%', name:{es:'Porta nombres para la mesa', en:'Place cards'}, desc:{es:'Tarjetas dobladas de 5 × 3 cm, de doble cara, para marcar el lugar de cada invitado.', en:'Folded 5 × 3 cm double-sided cards to mark each guest’s seat.'} },
 ];
 
 const MOCKS={verde:['es','hh','mc'],rojo:['es','hh','mc'],blanco:['es','hh','mc'],arbolitos:['es','hh','mc'],'santa-letter':['es','en'],'santa-nice':['es','en'],'santa-from':['es','en'],'mesa-color':['all']};
@@ -248,7 +248,7 @@ function goHash(){const h=location.hash.slice(1);if(!h)return;if(h==='navidad'||
 addEventListener('hashchange',goHash);
 function artMain(p){
   const im=(p.img&&typeof p.img==='object')?(lang==='es'?p.img.es:(p.img[enVar]||p.img.en)):p.img;
-  if(im) return `<img src="${im}" alt="${p.name[lang]}" loading="lazy" onerror="this.outerHTML='<div class=\'w-full h-full flex items-center justify-center bg-cream-dark text-pine font-serif text-2xl text-center p-4\'>${p.name[lang]}</div>'" class="w-full h-full ${p.fit?'object-contain':'object-cover'}">`;
+  if(im) return `<img src="${im}" alt="${p.name[lang]}" loading="lazy" onerror="this.outerHTML='<div class=\'w-full h-full flex items-center justify-center bg-cream-dark text-pine font-serif text-2xl text-center p-4\'>${p.name[lang]}</div>'" class="w-full h-full ${p.fit?'object-contain':'object-cover'}"${p.pos?` style="object-position:${p.pos}"`:''}>`;
   if(p.season==='ny') return `<div class="ny-ph w-full h-full flex flex-col items-center justify-center text-center p-6"><div class="font-serif text-5xl gold-text mb-2">2027</div><div class="font-serif text-2xl text-cream mb-2">${p.name[lang]}</div><div class="text-xs tracking-widest uppercase" style="color:#E8CC8A">${t('soon_prev')}</div></div>`;
   return `<div class="w-full h-full flex flex-col items-center justify-center bg-cream-dark text-pine text-center p-4"><div class="font-serif text-3xl mb-1">${p.name[lang]}</div><div class="text-xs tracking-widest uppercase text-gold-dark">${t('soon_prev')}</div></div>`;
 }
@@ -265,6 +265,7 @@ function render(){
   document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
   ['es','en'].forEach(l=>{const b=document.getElementById('lang-'+l); b.className='px-3 py-2 cursor-pointer '+(l===lang?'bg-pine text-cream':'text-pine');});
   const ny=season==='ny';
+  const nyh=document.getElementById('ny-hero-img');if(nyh)nyh.src='assets/ny-mesa-'+lang+'.webp';
   document.querySelectorAll('#hslides .hslide').forEach(e=>e.classList.toggle('on',e.dataset.season===season));
   document.querySelectorAll('.season-tabs').forEach(box=>{box.innerHTML=[['ny','tab_ny'],['xmas','tab_xmas']].map(([v,k])=>`<button role="tab" aria-selected="${v===season}" onclick="setSeason('${v}',${box.closest('header')?'true':'false'})" class="stab ${v===season?('on-'+v):'off'}">${t(k)}</button>`).join('');});
   document.getElementById('nav-ny').classList.toggle('active',ny);document.getElementById('nav-xmas').classList.toggle('active',!ny);
