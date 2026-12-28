@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="p:domain_verify" content="67418dba5563b0ab0910ca766e57d4e8"/>
-  <title>Printables &amp; Co. | Imprimibles de Navidad / Christmas Printables</title>
-  <meta name="description" content="Printables &amp; Co.: imprimibles para celebrar en casa. Cartas para Papá Noel e individuales de mesa navideños, descarga inmediata. / Printable letters to Santa and Christmas placemats, instant download." />
+  <title>Printables &amp; Co. | Imprimibles de Año Nuevo y Navidad / New Year &amp; Christmas Printables</title>
+  <meta name="description" content="Printables &amp; Co.: imprimibles para celebrar en casa. Año Nuevo 2027: individuales de resoluciones, identificadores de copa y porta nombres. Navidad: cartas para Papá Noel e individuales de mesa. / New Year 2027 and Christmas printables, instant download." />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -53,6 +53,11 @@
     .hdot { width: 10px; height: 10px; border-radius: 9999px; background: rgba(248,244,236,.4); }
     .hdot.on { background: #D6B06A; width: 26px; }
     .harr { position:absolute; top:50%; transform:translateY(-50%); z-index:20; width:40px; height:40px; border-radius:9999px; background:rgba(0,0,0,.35); color:#F8F4EC; font-size:22px; line-height:1; }
+    .stab { padding:.55rem 1.25rem; border-radius:9999px; font-weight:700; font-size:.8rem; letter-spacing:.06em; text-transform:uppercase; border:1px solid rgba(196,161,99,.6); cursor:pointer; }
+    .stab.on-ny { background:#111; color:#E8CC8A; border-color:#D6B06A; }
+    .stab.on-xmas { background:#1F4B33; color:#F8F4EC; }
+    .stab.off { color:#1F4B33; background:transparent; }
+    .ny-ph { background: radial-gradient(ellipse at 70% 20%, #3A2E17 0%, #17130B 55%, #060606 100%); }
     .ny-card { background:#FBF7EE; border:2px solid #D6B06A; box-shadow:0 18px 40px rgba(0,0,0,.45); transform:rotate(-3deg); }
     .hero-photo { clip-path: none; }
     @media (min-width: 1024px) { .hero-photo { clip-path: circle(92% at 100% 50%); } }
@@ -88,8 +93,9 @@
   <div class="max-w-[1400px] mx-auto px-4 sm:px-8 flex items-center justify-between h-20 sm:h-24">
     <a href="#inicio" class="block shrink-0"><img src="assets/logo-gold.webp" alt="Printables & Co." class="h-16 sm:h-[76px] w-auto" width="760" height="407"></a>
     <nav class="hidden md:flex items-center gap-8 text-[13px] font-medium tracking-wide uppercase">
-      <a href="#inicio" class="nav-link active" data-i="nav_home"></a>
-      <a href="#tienda" class="nav-link" data-i="nav_shop"></a>
+      <a href="#inicio" class="nav-link" data-i="nav_home"></a>
+      <a href="#ano-nuevo" class="nav-link" id="nav-ny" data-i="nav_ny"></a>
+      <a href="#navidad" class="nav-link" id="nav-xmas" data-i="nav_xmas"></a>
       <a href="#como" class="nav-link" data-i="nav_how"></a>
       <a href="#contacto" class="nav-link" data-i="nav_contact"></a>
     </nav>
@@ -101,31 +107,38 @@
       <a href="#tienda" class="btn-gold text-pine font-bold text-[12px] sm:text-[13px] tracking-wider uppercase px-4 sm:px-7 py-3 rounded-full shadow-gold" data-i="nav_cta"></a>
     </div>
   </div>
+  <div class="md:hidden flex justify-center gap-2 pb-3 season-tabs"></div>
 </header>
 
-<section id="inicio" class="relative overflow-hidden" aria-roledescription="carousel">
+<section id="inicio" class="relative overflow-hidden">
   <div id="hslides" class="grid">
-    <div class="hslide on hero">
+    <div class="hslide hero" data-season="xmas">
       <div class="relative max-w-[1400px] mx-auto lg:min-h-[600px] flex flex-col lg:flex-row items-center">
     <div class="relative z-10 px-6 sm:px-12 lg:pl-24 py-14 lg:py-20 lg:w-[56%]">
       <p class="font-serif text-2xl sm:text-4xl text-cream/95 mb-4" data-i="hero_kicker"></p>
       <h1 class="font-serif font-semibold gold-text text-[2.5rem] sm:text-6xl lg:text-[4rem] leading-[1.06] mb-6" data-i="hero_title"></h1>
       <p class="text-cream/90 text-base sm:text-lg max-w-xl mb-9" data-i="hero_sub"></p>
-      <a href="#tienda" class="btn-gold text-pine font-semibold text-sm sm:text-base tracking-wide px-9 py-4 rounded-full shadow-gold uppercase inline-block" data-i="hero_cta"></a>
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-4">
+        <a href="#tienda" class="btn-gold text-pine font-semibold text-sm sm:text-base tracking-wide px-9 py-4 rounded-full shadow-gold uppercase inline-block" data-i="hero_cta"></a>
+        <a href="#ano-nuevo" class="text-cream/90 underline underline-offset-4 text-sm sm:text-base" data-i="hero_alt"></a>
+      </div>
     </div>
     <div class="relative lg:absolute lg:right-0 lg:top-0 lg:bottom-0 lg:w-[50%] h-[300px] sm:h-[420px] lg:h-auto w-full">
       <img src="assets/hero-mesa.jpg" alt="" class="hero-photo absolute inset-0 w-full h-full object-cover">
     </div>
   </div>
     </div>
-    <div class="hslide hero-ny">
+    <div class="hslide hero-ny" data-season="ny">
       <div class="ny-stars" aria-hidden="true"><i style="left:18.8%;top:17.6%;width:24px;height:24px;animation-delay:0.2s"></i><i style="left:46.2%;top:12.5%;width:18px;height:18px;animation-delay:0.2s"></i><i style="left:28.9%;top:7.4%;width:14px;height:14px;animation-delay:1.3s"></i><i style="left:14.2%;top:53.6%;width:8px;height:8px;animation-delay:2.6s"></i><i style="left:7.8%;top:24.1%;width:24px;height:24px;animation-delay:1.9s"></i><i style="left:4.4%;top:56.7%;width:8px;height:8px;animation-delay:3.1s"></i><i style="left:3.6%;top:81.3%;width:12px;height:12px;animation-delay:1.3s"></i><i style="left:30.7%;top:55.4%;width:18px;height:18px;animation-delay:2.6s"></i><i style="left:10.9%;top:56.3%;width:24px;height:24px;animation-delay:0.6s"></i><i style="left:6.4%;top:68.1%;width:18px;height:18px;animation-delay:0.2s"></i><i style="left:12.3%;top:65.2%;width:14px;height:14px;animation-delay:2.5s"></i><i style="left:26.6%;top:87.1%;width:12px;height:12px;animation-delay:1.0s"></i><i style="left:44.7%;top:66.9%;width:10px;height:10px;animation-delay:0.3s"></i><i style="left:17.5%;top:48.6%;width:12px;height:12px;animation-delay:2.3s"></i><i style="left:16.8%;top:92.2%;width:8px;height:8px;animation-delay:1.6s"></i><i style="left:10.1%;top:34.8%;width:14px;height:14px;animation-delay:1.3s"></i><i style="left:53.9%;top:11.0%;width:18px;height:18px;animation-delay:1.8s"></i><i style="left:49.2%;top:32.2%;width:24px;height:24px;animation-delay:1.1s"></i><i style="left:28.3%;top:75.7%;width:8px;height:8px;animation-delay:2.7s"></i><i style="left:53.0%;top:46.7%;width:24px;height:24px;animation-delay:0.2s"></i><i style="left:41.2%;top:31.9%;width:18px;height:18px;animation-delay:3.2s"></i><i style="left:46.2%;top:29.6%;width:14px;height:14px;animation-delay:2.8s"></i><i style="left:69.5%;top:88.7%;width:12px;height:12px;animation-delay:0.5s"></i><i style="left:60.6%;top:9.3%;width:12px;height:12px;animation-delay:0.4s"></i><i style="left:65.7%;top:39.2%;width:14px;height:14px;animation-delay:0.3s"></i><i style="left:73.5%;top:53.4%;width:10px;height:10px;animation-delay:2.6s"></i></div>
       <div class="relative max-w-[1400px] mx-auto lg:min-h-[600px] flex flex-col lg:flex-row items-center">
         <div class="relative z-10 px-6 sm:px-12 lg:pl-24 py-14 lg:py-20 lg:w-[56%]">
           <p class="font-serif text-2xl sm:text-4xl text-cream/95 mb-4" data-i="ny_kicker"></p>
-          <h2 class="font-serif font-semibold gold-text text-[2.5rem] sm:text-6xl lg:text-[4rem] leading-[1.06] mb-6" data-i="ny_title"></h2>
+          <h1 class="font-serif font-semibold gold-text text-[2.5rem] sm:text-6xl lg:text-[4rem] leading-[1.06] mb-6" data-i="ny_title"></h1>
           <p class="text-cream/90 text-base sm:text-lg max-w-xl mb-9" data-i="ny_sub"></p>
-          <span class="btn-gold text-pine font-semibold text-sm sm:text-base tracking-wide px-9 py-4 rounded-full shadow-gold uppercase inline-block opacity-90" data-i="ny_cta"></span>
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-4">
+            <a href="#tienda" class="btn-gold text-pine font-semibold text-sm sm:text-base tracking-wide px-9 py-4 rounded-full shadow-gold uppercase inline-block" data-i="ny_cta"></a>
+            <a href="#navidad" class="text-cream/90 underline underline-offset-4 text-sm sm:text-base" data-i="ny_alt"></a>
+          </div>
         </div>
         <div class="relative lg:absolute lg:right-0 lg:top-0 lg:bottom-0 lg:w-[50%] h-[300px] sm:h-[420px] lg:h-auto w-full">
           <img src="assets/hero-ny.jpg" alt="" class="hero-photo absolute inset-0 w-full h-full object-cover" style="object-position:center 60%">
@@ -133,20 +146,18 @@
       </div>
     </div>
   </div>
-  <button class="harr left-3" id="hprev" aria-label="Anterior">&#8249;</button>
-  <button class="harr right-3" id="hnext" aria-label="Siguiente">&#8250;</button>
-  <div class="absolute bottom-4 left-0 right-0 z-20 flex justify-center items-center gap-2" id="hdots"></div>
 </section>
 
 <section id="tienda" class="max-w-[1400px] mx-auto px-4 sm:px-8 py-16 sm:py-20">
+  <div class="flex justify-center gap-2 mb-8 season-tabs" role="tablist"></div>
   <div class="text-center mb-8">
-    <p class="text-gold-dark font-semibold tracking-[.25em] uppercase text-xs mb-3" data-i="shop_kicker"></p>
-    <h2 class="font-serif font-semibold text-pine text-4xl sm:text-5xl mb-3" data-i="shop_title"></h2>
-    <p class="text-charcoal/75 max-w-2xl mx-auto" data-i="shop_sub"></p>
+    <p class="text-gold-dark font-semibold tracking-[.25em] uppercase text-xs mb-3" id="shop-kicker"></p>
+    <h2 class="font-serif font-semibold text-pine text-4xl sm:text-5xl mb-3" id="shop-title"></h2>
+    <p class="text-charcoal/75 max-w-2xl mx-auto" id="shop-sub"></p>
   </div>
   <div id="filters" class="flex flex-wrap justify-center gap-2 mb-10"></div>
   <div id="grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8"></div>
-  <p class="text-center text-sm text-charcoal/60 mt-10" data-i="soon"></p>
+  <p class="text-center text-sm text-charcoal/60 mt-10" id="shop-soon"></p>
 </section>
 
 <section id="como" class="bg-pine text-cream py-16 sm:py-20">
@@ -183,69 +194,62 @@
 const CURRENCY = 'USD';
 const PRODUCTS = [
   // cat: 'santa' | 'mesa' · img: imagen de portada; texto 'assets/x.webp' o por idioma {es:'...',en:'...'}; '' = espacio reservado · url: link de compra de ESE diseño
-  { id:'santa-letter', cat:'santa', price:3.99, fit:'contain', url:{es:'https://pay.hotmart.com/F108964673K',hh:'https://pay.hotmart.com/W108964758V',mc:'https://pay.hotmart.com/W108964758V'}, img:{es:'assets/santa-letter-es.webp',en:'assets/santa-letter-en.webp'}, name:{es:'Carta a Papá Noel', en:'Letter to Santa'}, desc:{es:'Carta imprimible para que los niños escriban sus deseos. Se completa a mano al imprimir. Incluye versión en español e inglés.', en:'Printable letter for kids to write their wishes. Fill in by hand after printing. Includes Spanish and English versions.'} },
-  { id:'santa-from', cat:'santa', price:3.99, fit:'contain', url:{es:'https://pay.hotmart.com/I108981222P',hh:'https://pay.hotmart.com/E108981248E',mc:'https://pay.hotmart.com/E108981248E'}, img:{es:'assets/santa-from-es.webp',en:'assets/santa-from-en.webp'}, name:{es:'Carta de Papá Noel', en:'Letter from Santa'}, desc:{es:'La respuesta de Papá Noel, lista para completar a mano con el nombre del niño. Español e inglés.', en:'Santa\'s reply, fill in the child\'s name by hand after printing. Spanish and English.'} },
-  { id:'santa-nice',   cat:'santa', price:3.99, fit:'contain', url:{es:'https://pay.hotmart.com/M108964724N',hh:'https://pay.hotmart.com/V108964793J',mc:'https://pay.hotmart.com/V108964793J'}, img:{es:'assets/santa-nice-es.webp',en:'assets/santa-nice-en.webp'}, name:{es:'Certificado Lista de Niños Buenos', en:'Official Nice List Certificate'}, desc:{es:'Certificado oficial del Polo Norte para imprimir y completar a mano con el nombre y la firma. Español e inglés.', en:'Official North Pole certificate to print and fill in by hand with the name and signature. Spanish and English.'} },
-  { id:'verde', cat:'mesa', price:3.99, url:{es:'https://pay.hotmart.com/V108962410F',hh:'https://pay.hotmart.com/L108963198N',mc:'https://pay.hotmart.com/C108964257V'}, img:{es:'assets/verde-es.webp',hh:'assets/verde-hh.webp',mc:'assets/verde-mc.webp'}, name:{es:'Individual · Verde', en:'Placemat · Green'}, desc:{es:'Individual de mesa verde y dorado, listo para imprimir en A3 y A4.', en:'Green and gold placemat, ready to print in A3 and A4.'} },
-  { id:'rojo', cat:'mesa', price:3.99, url:{es:'https://pay.hotmart.com/U108962762E',hh:'https://pay.hotmart.com/R108963433H',mc:'https://pay.hotmart.com/G108964508V'}, img:{es:'assets/rojo-es.webp',hh:'assets/rojo-hh.webp',mc:'assets/rojo-mc.webp'}, name:{es:'Individual · Rojo', en:'Placemat · Red'}, desc:{es:'Individual de mesa rojo con copos dorados, listo para imprimir en A3 y A4.', en:'Red placemat with golden snowflakes, ready to print in A3 and A4.'} },
-  { id:'blanco', cat:'mesa', price:3.99, url:{es:'https://pay.hotmart.com/D108962811M',hh:'https://pay.hotmart.com/O108964015T',mc:'https://pay.hotmart.com/I108964341Q'}, img:{es:'assets/blanco-es.webp',hh:'assets/blanco-hh.webp',mc:'assets/blanco-mc.webp'}, name:{es:'Individual · Blanco', en:'Placemat · White'}, desc:{es:'Individual de mesa blanco con ramas de pino y bayas, listo para imprimir en A3 y A4.', en:'White placemat with pine branches and berries, ready to print in A3 and A4.'} },
-  { id:'arbolitos', cat:'mesa', price:3.99, url:{es:'https://lamz87.hotmart.host/individual-de-mesa-navideno-feliz-navidad-arbolitos-pdf-imprimible-a3-a4-025d2c00-13e5-4627-82ac-9c5a92bd66aa',hh:'https://pay.hotmart.com/V108964207D',mc:'https://pay.hotmart.com/C108964549I'}, img:{es:'assets/arbolitos-es.webp',hh:'assets/arbolitos-hh.webp',mc:'assets/arbolitos-mc.webp'}, name:{es:'Individual · Arbolitos', en:'Placemat · Trees'}, desc:{es:'Individual de mesa crema con arbolitos verdes, listo para imprimir en A3 y A4.', en:'Cream placemat with little green trees, ready to print in A3 and A4.'} },
-  { id:'mesa-color', cat:'mesa', price:5.99, url:'https://pay.hotmart.com/I108967529T', img:'assets/colorear-pack4.webp', name:{es:'Pack de 4 láminas para colorear', en:'Christmas coloring pages · set of 4'}, desc:{es:'4 láminas navideñas para colorear en A3 y A4: Papá Noel, animalitos, galletas y trineo. Ideales para los más chicos.', en:'4 Christmas coloring pages in A3 and A4: Santa, forest friends, cookies and sleigh. Perfect for little ones.'} },
+  { id:'santa-letter', season:'xmas', cat:'santa', price:3.99, fit:'contain', url:{es:'https://pay.hotmart.com/F108964673K',hh:'https://pay.hotmart.com/W108964758V',mc:'https://pay.hotmart.com/W108964758V'}, img:{es:'assets/santa-letter-es.webp',en:'assets/santa-letter-en.webp'}, name:{es:'Carta a Papá Noel', en:'Letter to Santa'}, desc:{es:'Carta imprimible para que los niños escriban sus deseos. Se completa a mano al imprimir. Incluye versión en español e inglés.', en:'Printable letter for kids to write their wishes. Fill in by hand after printing. Includes Spanish and English versions.'} },
+  { id:'santa-from', season:'xmas', cat:'santa', price:3.99, fit:'contain', url:{es:'https://pay.hotmart.com/I108981222P',hh:'https://pay.hotmart.com/E108981248E',mc:'https://pay.hotmart.com/E108981248E'}, img:{es:'assets/santa-from-es.webp',en:'assets/santa-from-en.webp'}, name:{es:'Carta de Papá Noel', en:'Letter from Santa'}, desc:{es:'La respuesta de Papá Noel, lista para completar a mano con el nombre del niño. Español e inglés.', en:'Santa\'s reply, fill in the child\'s name by hand after printing. Spanish and English.'} },
+  { id:'santa-nice',   season:'xmas', cat:'santa', price:3.99, fit:'contain', url:{es:'https://pay.hotmart.com/M108964724N',hh:'https://pay.hotmart.com/V108964793J',mc:'https://pay.hotmart.com/V108964793J'}, img:{es:'assets/santa-nice-es.webp',en:'assets/santa-nice-en.webp'}, name:{es:'Certificado Lista de Niños Buenos', en:'Official Nice List Certificate'}, desc:{es:'Certificado oficial del Polo Norte para imprimir y completar a mano con el nombre y la firma. Español e inglés.', en:'Official North Pole certificate to print and fill in by hand with the name and signature. Spanish and English.'} },
+  { id:'verde', season:'xmas', cat:'mesa', price:3.99, url:{es:'https://pay.hotmart.com/V108962410F',hh:'https://pay.hotmart.com/L108963198N',mc:'https://pay.hotmart.com/C108964257V'}, img:{es:'assets/verde-es.webp',hh:'assets/verde-hh.webp',mc:'assets/verde-mc.webp'}, name:{es:'Individual · Verde', en:'Placemat · Green'}, desc:{es:'Individual de mesa verde y dorado, listo para imprimir en A3 y A4.', en:'Green and gold placemat, ready to print in A3 and A4.'} },
+  { id:'rojo', season:'xmas', cat:'mesa', price:3.99, url:{es:'https://pay.hotmart.com/U108962762E',hh:'https://pay.hotmart.com/R108963433H',mc:'https://pay.hotmart.com/G108964508V'}, img:{es:'assets/rojo-es.webp',hh:'assets/rojo-hh.webp',mc:'assets/rojo-mc.webp'}, name:{es:'Individual · Rojo', en:'Placemat · Red'}, desc:{es:'Individual de mesa rojo con copos dorados, listo para imprimir en A3 y A4.', en:'Red placemat with golden snowflakes, ready to print in A3 and A4.'} },
+  { id:'blanco', season:'xmas', cat:'mesa', price:3.99, url:{es:'https://pay.hotmart.com/D108962811M',hh:'https://pay.hotmart.com/O108964015T',mc:'https://pay.hotmart.com/I108964341Q'}, img:{es:'assets/blanco-es.webp',hh:'assets/blanco-hh.webp',mc:'assets/blanco-mc.webp'}, name:{es:'Individual · Blanco', en:'Placemat · White'}, desc:{es:'Individual de mesa blanco con ramas de pino y bayas, listo para imprimir en A3 y A4.', en:'White placemat with pine branches and berries, ready to print in A3 and A4.'} },
+  { id:'arbolitos', season:'xmas', cat:'mesa', price:3.99, url:{es:'https://lamz87.hotmart.host/individual-de-mesa-navideno-feliz-navidad-arbolitos-pdf-imprimible-a3-a4-025d2c00-13e5-4627-82ac-9c5a92bd66aa',hh:'https://pay.hotmart.com/V108964207D',mc:'https://pay.hotmart.com/C108964549I'}, img:{es:'assets/arbolitos-es.webp',hh:'assets/arbolitos-hh.webp',mc:'assets/arbolitos-mc.webp'}, name:{es:'Individual · Arbolitos', en:'Placemat · Trees'}, desc:{es:'Individual de mesa crema con arbolitos verdes, listo para imprimir en A3 y A4.', en:'Cream placemat with little green trees, ready to print in A3 and A4.'} },
+  { id:'mesa-color', season:'xmas', cat:'mesa', price:5.99, url:'https://pay.hotmart.com/I108967529T', img:'assets/colorear-pack4.webp', name:{es:'Pack de 4 láminas para colorear', en:'Christmas coloring pages · set of 4'}, desc:{es:'4 láminas navideñas para colorear en A3 y A4: Papá Noel, animalitos, galletas y trineo. Ideales para los más chicos.', en:'4 Christmas coloring pages in A3 and A4: Santa, forest friends, cookies and sleigh. Perfect for little ones.'} },
+  // ===== Año Nuevo 2027: sin link de compra todavía (se muestran como «Próximamente»). Cuando estén en Hotmart, agregá url y price. =====
+  { id:'ny-resoluciones', season:'ny', cat:'ny-mesa', price:null, url:'', img:'', name:{es:'Individual · Mis resoluciones 2027', en:'Placemat · My 2027 resolutions'}, desc:{es:'Para escribir tus metas en la cena del 31. Trae el cuadro «Dic 2027: ¿lo logré?» para guardarlo y comprobar a fin de año. 3 estilos, en español e inglés.', en:'Write your goals at the Dec 31 dinner. Includes a “Dec 2027: did I do it?” box so you can keep it and check at the end of the year. 3 styles, in Spanish and English.'} },
+  { id:'ny-ninos', season:'ny', cat:'ny-mesa', price:null, url:'', img:'', name:{es:'Individual · Resoluciones para niños', en:'Placemat · Resolutions for kids'}, desc:{es:'La versión para los más chicos: sus deseos y metas del 2027, para completar en familia.', en:'The kids’ version: their 2027 wishes and goals, to fill in as a family.'} },
+  { id:'ny-copas', season:'ny', cat:'ny-deco', price:null, url:'', img:'', name:{es:'Identificadores de copa', en:'Wine glass tags'}, desc:{es:'Círculos de 7 cm con agujero central que se colocan en el pie de la copa, con lugar para el nombre de cada invitado.', en:'7 cm circles with a center hole that slip onto the glass stem, with room for each guest’s name.'} },
+  { id:'ny-nombres', season:'ny', cat:'ny-deco', price:null, url:'', img:'', name:{es:'Porta nombres para la mesa', en:'Place cards'}, desc:{es:'Tarjetas dobladas de 5 × 3 cm, de doble cara, para marcar el lugar de cada invitado.', en:'Folded 5 × 3 cm double-sided cards to mark each guest’s seat.'} },
 ];
 
 const MOCKS={verde:['es','hh','mc'],rojo:['es','hh','mc'],blanco:['es','hh','mc'],arbolitos:['es','hh','mc'],'santa-letter':['es','en'],'santa-nice':['es','en'],'santa-from':['es','en'],'mesa-color':['all']};
 PRODUCTS.filter(p=>p.cat==='mesa').forEach(p=>{p.desc.es+=' Tamaño A3 (42 × 29,7 cm). En una impresora A4 se reduce con «ajustar a página».';p.desc.en+=' A3 size (16.5 × 11.7 in). On an A4 printer, use “fit to page” to shrink it.';});
 
 const T = {
- es:{nav_home:'Inicio',nav_shop:'Tienda',nav_how:'Cómo comprar',nav_contact:'Contacto',nav_cta:'Ver tienda',
-  hero_kicker:'Imprimibles para todo el año',hero_title:'Printables & Co.: imprimibles para celebrar en casa',hero_sub:'Compra, descarga, imprime. Hoy: Navidad, con las cartas para Papá Noel.',hero_cta:'Ver Navidad',
-  ny_kicker:'Muy pronto · Año Nuevo 2027',ny_title:'Tus resoluciones, en la mesa del 31',ny_sub:'Un individual para escribir tus metas del 2027. No lo tires: guardalo y en diciembre de 2027 comprobá cuáles cumpliste.',ny_cta:'Próximamente',ny_card_t:'Mis resoluciones',ny_card_f:'Dic 2027: ¿lo logré?  ☐ Sí  ☐ A medias  ☐ No',
-  shop_kicker:'Colección Navidad',shop_title:'Elegí tus diseños',shop_sub:'Cada diseño se compra por separado. Pagás solo lo que vas a imprimir.',
-  f_all:'Todo',f_santa:'Papá Noel',f_mesa:'Individuales de mesa',buy:'Comprar',soon_prev:'Vista previa próximamente',noLink:'Link de compra aún no configurado',
+ es:{nav_home:'Inicio',nav_shop:'Tienda',nav_ny:'Año Nuevo',nav_xmas:'Navidad',tab_ny:'Año Nuevo 2027',tab_xmas:'Navidad',nav_how:'Cómo comprar',nav_contact:'Contacto',nav_cta:'Ver tienda',
+  hero_kicker:'Imprimibles para todo el año',hero_title:'Printables & Co.: imprimibles para celebrar en casa',hero_sub:'Compra, descarga, imprime. Hoy: Navidad, con las cartas para Papá Noel.',hero_cta:'Ver Navidad',hero_alt:'Ver Año Nuevo 2027',
+  ny_kicker:'Nueva colección · Año Nuevo 2027',ny_title:'Tus resoluciones, en la mesa del 31',ny_sub:'Individuales para escribir tus metas del 2027, identificadores de copa y porta nombres. Guardá el individual y en diciembre de 2027 comprobá cuáles cumpliste.',ny_cta:'Ver Año Nuevo',ny_alt:'¿Buscás Navidad? Ver Navidad',ny_card_t:'Mis resoluciones',ny_card_f:'Dic 2027: ¿lo logré?  ☐ Sí  ☐ A medias  ☐ No',
+  shop_kicker:'Colección Navidad',shop_title:'Elegí tus diseños',shop_sub:'Cada diseño se compra por separado. Pagás solo lo que vas a imprimir.',ny_shop_kicker:'Colección Año Nuevo 2027',ny_shop_title:'Para la mesa del 31',ny_shop_sub:'Individuales de resoluciones, identificadores de copa y porta nombres, en blanco, dorado, plateado, negro y champagne.',ny_soon:'Los diseños de Año Nuevo van a estar a la venta muy pronto en esta página.',soon_badge:'Próximamente',
+  f_all:'Todo',f_santa:'Papá Noel',f_mesa:'Individuales de mesa',f_ny_mesa:'Individuales de resoluciones',f_ny_deco:'Copas y porta nombres',buy:'Comprar',soon_prev:'Vista previa próximamente',noLink:'Link de compra aún no configurado',
   soon:'Próximamente: más temporadas, organización y decoración.',
   how_title:'Cómo comprar',s1_t:'Elegí tu diseño',s1_d:'Mirá la tienda y tocá «Comprar» en el diseño que quieras.',s2_t:'Pagá seguro',s2_d:'Te llevamos a una página de pago segura con tarjeta u otros medios.',s3_t:'Descargá al instante',s3_d:'Recibís el archivo por email y en la pantalla final, listo para bajar.',s4_t:'Imprimí',s4_d:'Imprimí en tu casa o en una imprenta. Tamaño según cada diseño.',
   paper_t:'Papel recomendado',paper_d:'Imprimí en papel ilustración (brillante o mate) para colores más vivos y mejor acabado, o en papel obra para un uso más económico. Para los individuales, plastificá para reutilizarlos. Imprimí al 100% (sin «ajustar a página»).',
-  about_t:'Sobre Printables & Co.',about_d:'Diseñamos imprimibles bonitos y prácticos para que celebrar en casa sea fácil. Empezamos con Navidad y vamos a sumar más temporadas.',
+  about_t:'Sobre Printables & Co.',about_d:'Diseñamos imprimibles bonitos y prácticos para que celebrar en casa sea fácil. Ya tenemos Navidad y Año Nuevo, y vamos a sumar más temporadas.',
   contact:'Contacto:',license:'Para uso personal. No se permite revender ni compartir los archivos.'},
- en:{nav_home:'Home',nav_shop:'Shop',nav_how:'How to buy',nav_contact:'Contact',nav_cta:'Shop now',
-  hero_kicker:'Printables for every season',hero_title:'Printables & Co.: printables to celebrate at home',hero_sub:'Buy, download, print. Now: Christmas, with letters to Santa.',hero_cta:'Shop Christmas',
-  ny_kicker:'Coming soon · New Year 2027',ny_title:'Your resolutions, on the table on Dec 31',ny_sub:'A placemat to write your 2027 goals. Don\'t throw it away: keep it and in December 2027 check which ones you achieved.',ny_cta:'Coming soon',ny_card_t:'My resolutions',ny_card_f:'Dec 2027: did I do it?  ☐ Yes  ☐ Partly  ☐ No',
-  shop_kicker:'Christmas collection',shop_title:'Pick your designs',shop_sub:'Every design is sold separately. Pay only for what you will print.',
-  f_all:'All',f_santa:'Santa',f_mesa:'Placemats',buy:'Buy now',soon_prev:'Preview coming soon',noLink:'Checkout link not set yet',
+ en:{nav_home:'Home',nav_shop:'Shop',nav_ny:'New Year',nav_xmas:'Christmas',tab_ny:'New Year 2027',tab_xmas:'Christmas',nav_how:'How to buy',nav_contact:'Contact',nav_cta:'Shop now',
+  hero_kicker:'Printables for every season',hero_title:'Printables & Co.: printables to celebrate at home',hero_sub:'Buy, download, print. Now: Christmas, with letters to Santa.',hero_cta:'Shop Christmas',hero_alt:'See New Year 2027',
+  ny_kicker:'New collection · New Year 2027',ny_title:'Your resolutions, on the table on Dec 31',ny_sub:'Placemats to write your 2027 goals, wine glass tags and place cards. Keep the placemat and in December 2027 check which goals you achieved.',ny_cta:'See New Year',ny_alt:'Looking for Christmas? Shop Christmas',ny_card_t:'My resolutions',ny_card_f:'Dec 2027: did I do it?  ☐ Yes  ☐ Partly  ☐ No',
+  shop_kicker:'Christmas collection',shop_title:'Pick your designs',shop_sub:'Every design is sold separately. Pay only for what you will print.',ny_shop_kicker:'New Year 2027 collection',ny_shop_title:'For the Dec 31 table',ny_shop_sub:'Resolution placemats, wine glass tags and place cards in white, gold, silver, black and champagne.',ny_soon:'The New Year designs will be for sale on this page very soon.',soon_badge:'Coming soon',
+  f_all:'All',f_santa:'Santa',f_mesa:'Placemats',f_ny_mesa:'Resolution placemats',f_ny_deco:'Glass tags & place cards',buy:'Buy now',soon_prev:'Preview coming soon',noLink:'Checkout link not set yet',
   soon:'Coming soon: more seasons, planners and decor.',
   how_title:'How to buy',s1_t:'Choose your design',s1_d:'Browse the shop and tap “Buy now” on the design you like.',s2_t:'Pay securely',s2_d:'You are taken to a secure checkout page with card or other methods.',s3_t:'Download instantly',s3_d:'You get the file by email and on the final screen, ready to download.',s4_t:'Print',s4_d:'Print at home or at a print shop. Size depends on each design.',
   paper_t:'Recommended paper',paper_d:'Print on coated (illustration) paper, glossy or matte, for vivid colors and a better finish, or on regular bond paper for an economical option. Laminate the placemats to reuse them. On an A3 printer print at 100%; on an A4 printer choose “fit to page” and it will shrink.',
-  about_t:'About Printables & Co.',about_d:'We design pretty, practical printables so celebrating at home is easy. We start with Christmas and will add more seasons.',
+  about_t:'About Printables & Co.',about_d:'We design pretty, practical printables so celebrating at home is easy. We now have Christmas and New Year, and will add more seasons.',
   contact:'Contact:',license:'For personal use only. Reselling or sharing the files is not allowed.'}
 };
 
-(function(){
-  const sl=[...document.querySelectorAll('#hslides .hslide')], dots=document.getElementById('hdots');
-  let i=0, timer;
-  sl.forEach((_,k)=>{const b=document.createElement('button');b.className='hdot';b.setAttribute('aria-label','Slide '+(k+1));b.onclick=()=>{go(k);reset()};dots.appendChild(b)});
-  function go(n){i=(n+sl.length)%sl.length;sl.forEach((e,k)=>e.classList.toggle('on',k===i));[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i))}
-  function reset(){clearInterval(timer);timer=setInterval(()=>go(i+1),7000)}
-  document.getElementById('hprev').onclick=()=>{go(i-1);reset()};
-  document.getElementById('hnext').onclick=()=>{go(i+1);reset()};
-  const box=document.getElementById('inicio');let x0=null;
-  box.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
-  box.addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40){go(i+(d<0?1:-1));reset()}x0=null});
-  box.addEventListener('mouseenter',()=>clearInterval(timer));box.addEventListener('mouseleave',reset);
-  go(0);reset();
-})();
-let lang='es', cat='all', enVar='hh';
+let lang='es', cat='all', enVar='hh', season='ny';
 try{ const s=localStorage.getItem('lang'); lang = s || (((navigator.language||'es').slice(0,2)==='en')?'en':'es'); }catch(e){}
 const t=k=>T[lang][k];
 function setLang(l){ lang=l; try{localStorage.setItem('lang',l)}catch(e){}; render(); }
 function toast(m){const e=document.getElementById('toast');e.textContent=m;e.style.opacity=1;setTimeout(()=>e.style.opacity=0,2400);}
 function buy(id){ const p=PRODUCTS.find(x=>x.id===id); const u=(p.url&&typeof p.url==='object')?(lang==='es'?p.url.es:p.url[enVar]):p.url; if(!u){toast(t('noLink'));return;} window.open(u,'_blank','noopener'); }
 function setCat(c){cat=c;render();}
+function setSeason(v,scroll){season=v;cat='all';render();if(scroll){const e=document.getElementById('tienda');if(e)e.scrollIntoView({behavior:'smooth',block:'start'});}}
 function setEnVar(v){enVar=v;render();}
-function goHash(){const h=location.hash.slice(1);if(!h)return;const p=PRODUCTS.find(x=>x.id===h);if(p){cat=p.cat;render();}const e=document.getElementById(h);if(e)setTimeout(()=>{e.scrollIntoView({behavior:'smooth',block:'center'});e.classList.add('ring-4','ring-gold');},100);}
+function goHash(){const h=location.hash.slice(1);if(!h)return;if(h==='navidad'||h==='ano-nuevo'){setSeason(h==='navidad'?'xmas':'ny',true);return;}const p=PRODUCTS.find(x=>x.id===h);if(p){season=p.season;cat=p.cat;render();}const e=document.getElementById(h);if(e)setTimeout(()=>{e.scrollIntoView({behavior:'smooth',block:'center'});e.classList.add('ring-4','ring-gold');},100);}
 addEventListener('hashchange',goHash);
 function artMain(p){
   const im=(p.img&&typeof p.img==='object')?(lang==='es'?p.img.es:(p.img[enVar]||p.img.en)):p.img;
   if(im) return `<img src="${im}" alt="${p.name[lang]}" loading="lazy" onerror="this.outerHTML='<div class=\'w-full h-full flex items-center justify-center bg-cream-dark text-pine font-serif text-2xl text-center p-4\'>${p.name[lang]}</div>'" class="w-full h-full ${p.fit?'object-contain':'object-cover'}">`;
+  if(p.season==='ny') return `<div class="ny-ph w-full h-full flex flex-col items-center justify-center text-center p-6"><div class="font-serif text-5xl gold-text mb-2">2027</div><div class="font-serif text-2xl text-cream mb-2">${p.name[lang]}</div><div class="text-xs tracking-widest uppercase" style="color:#E8CC8A">${t('soon_prev')}</div></div>`;
   return `<div class="w-full h-full flex flex-col items-center justify-center bg-cream-dark text-pine text-center p-4"><div class="font-serif text-3xl mb-1">${p.name[lang]}</div><div class="text-xs tracking-widest uppercase text-gold-dark">${t('soon_prev')}</div></div>`;
 }
 function mockSrc(p){const v=(p.id==='mesa-color')?'all':(lang==='es'?'es':(p.cat==='mesa'?enVar:'en'));return (MOCKS[p.id]&&MOCKS[p.id].includes(v))?`assets/mock-${p.id}-${v}.webp`:'';}
@@ -260,17 +264,26 @@ function render(){
   document.documentElement.lang=lang;
   document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
   ['es','en'].forEach(l=>{const b=document.getElementById('lang-'+l); b.className='px-3 py-2 cursor-pointer '+(l===lang?'bg-pine text-cream':'text-pine');});
-  const cats=[['all','f_all'],['santa','f_santa'],['mesa','f_mesa']];
+  const ny=season==='ny';
+  document.querySelectorAll('#hslides .hslide').forEach(e=>e.classList.toggle('on',e.dataset.season===season));
+  document.querySelectorAll('.season-tabs').forEach(box=>{box.innerHTML=[['ny','tab_ny'],['xmas','tab_xmas']].map(([v,k])=>`<button role="tab" aria-selected="${v===season}" onclick="setSeason('${v}',${box.closest('header')?'true':'false'})" class="stab ${v===season?('on-'+v):'off'}">${t(k)}</button>`).join('');});
+  document.getElementById('nav-ny').classList.toggle('active',ny);document.getElementById('nav-xmas').classList.toggle('active',!ny);
+  document.getElementById('shop-kicker').textContent=t(ny?'ny_shop_kicker':'shop_kicker');
+  document.getElementById('shop-title').textContent=t(ny?'ny_shop_title':'shop_title');
+  document.getElementById('shop-sub').textContent=t(ny?'ny_shop_sub':'shop_sub');
+  document.getElementById('shop-soon').textContent=t(ny?'ny_soon':'soon');
+  const cats=ny?[['all','f_all'],['ny-mesa','f_ny_mesa'],['ny-deco','f_ny_deco']]:[['all','f_all'],['santa','f_santa'],['mesa','f_mesa']];
   document.getElementById('filters').innerHTML=cats.map(([c,k])=>`<button onclick="setCat('${c}')" class="px-5 py-2 rounded-full text-sm font-semibold cursor-pointer border border-gold/60 ${c===cat?'bg-pine text-cream':'text-pine'}">${t(k)}</button>`).join('');
-  document.getElementById('grid').innerHTML=PRODUCTS.filter(p=>cat==='all'||p.cat===cat).map(p=>`
+  document.getElementById('grid').innerHTML=PRODUCTS.filter(p=>p.season===season&&(cat==='all'||p.cat===cat)).map(p=>`
    <article id="${p.id}" class="scroll-mt-28 bg-cream-card rounded-2xl border border-gold/30 shadow-card overflow-hidden flex flex-col">
      <div class="aspect-[4/3] overflow-hidden ${p.fit?'bg-cream-dark p-3':''}">${art(p)}</div>
      <div class="p-5 flex flex-col grow">
        <h3 class="font-serif text-2xl text-pine font-semibold">${p.name[lang]}</h3>
        <p class="text-sm text-charcoal/75 mt-1">${p.desc[lang]}</p>${(p.cat==='mesa'&&lang==='en')?`<div class="flex gap-2 mt-3 text-xs font-semibold"><button onclick="setEnVar('hh')" class="px-3 py-1.5 rounded-full border border-gold/60 cursor-pointer ${enVar==='hh'?'bg-pine text-cream':'text-pine'}">Happy Holidays</button><button onclick="setEnVar('mc')" class="px-3 py-1.5 rounded-full border border-gold/60 cursor-pointer ${enVar==='mc'?'bg-pine text-cream':'text-pine'}">Merry Christmas</button></div>`:''}<div class="grow"></div>
        <div class="flex items-center justify-between mt-4">
-         <span class="font-serif text-2xl text-pine font-bold">$${p.price.toFixed(2)} <span class="text-xs font-sans text-charcoal/60">${CURRENCY}</span></span>
-         <button onclick="buy('${p.id}')" class="btn-gold text-pine font-bold text-xs tracking-wider uppercase px-6 py-3 rounded-full shadow-gold cursor-pointer">${t('buy')}</button>
+         ${(p.price!=null&&p.url)?`<span class="font-serif text-2xl text-pine font-bold">$${p.price.toFixed(2)} <span class="text-xs font-sans text-charcoal/60">${CURRENCY}</span></span>
+         <button onclick="buy('${p.id}')" class="btn-gold text-pine font-bold text-xs tracking-wider uppercase px-6 py-3 rounded-full shadow-gold cursor-pointer">${t('buy')}</button>`:`<span class="text-xs font-semibold tracking-widest uppercase text-gold-dark">${t('soon_badge')}</span>
+         <button disabled aria-disabled="true" class="bg-charcoal/10 text-charcoal/50 font-bold text-xs tracking-wider uppercase px-6 py-3 rounded-full cursor-not-allowed">${t('soon_badge')}</button>`}
        </div>
      </div></article>`).join('');
 }
